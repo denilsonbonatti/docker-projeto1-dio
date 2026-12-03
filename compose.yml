@@ -1,9 +1,10 @@
-version: '3.9'
 services:
   apache:
-    image: httpd:latest
+    image: httpd:2.4
     container_name: my-apache-app
+    restart: unless-stopped
     ports:
-    - '80:80'
+      - "80:80"
     volumes:
-    - ./website:/usr/local/apache2/htdocs
+      # Arquivos da aplicação web servidos pelo Apache (somente leitura)
+      - ./website:/usr/local/apache2/htdocs:ro

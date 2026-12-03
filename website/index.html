@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicação web servida por um container Apache (httpd) com Docker Compose.">
+  <title>Docker + Apache | Projeto DIO</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#inicio" class="logo">🐳 Docker<span>+</span>Apache</a>
+    <nav class="nav" id="nav">
+      <a href="#inicio">Início</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#tarefas">Tarefas</a>
+      <a href="#comandos">Comandos</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Alternar tema">🌙</button>
+      <button class="icon-btn menu-btn" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <p class="eyebrow">Projeto DIO · Docker Compose</p>
+      <h1>Uma aplicação web completa rodando em um <span class="highlight">container Apache</span></h1>
+      <p class="lead">
+        Esta página é HTML, CSS e JavaScript servidos pelo <code>httpd</code> oficial,
+        com um único comando: <code>docker compose up -d</code>.
+      </p>
+      <div class="hero-actions">
+        <a href="#tarefas" class="btn btn-primary">Testar a aplicação</a>
+        <a href="#comandos" class="btn btn-ghost">Ver comandos</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="clock">--:--:--</strong><span>hora local</span></div>
+        <div class="stat"><strong id="uptime">0s</strong><span>nesta página</span></div>
+        <div class="stat"><strong id="server-info">…</strong><span>servidor</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <h2>Como funciona</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">📄</div>
+          <h3>1. Arquivo YML</h3>
+          <p>O <code>compose.yml</code> define o serviço <code>apache</code> com a imagem <code>httpd:2.4</code> e publica a porta 80.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">📂</div>
+          <h3>2. Volume</h3>
+          <p>A pasta <code>./website</code> é montada em <code>/usr/local/apache2/htdocs</code>, de onde o Apache serve os arquivos.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">🚀</div>
+          <h3>3. Execução</h3>
+          <p>Com <code>docker compose up -d</code> o container sobe e a aplicação fica disponível em <code>http://localhost</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="tarefas">
+      <h2>Gerenciador de tarefas</h2>
+      <p class="section-lead">Um mini app em JavaScript puro. As tarefas ficam salvas no <code>localStorage</code> do seu navegador.</p>
+
+      <div class="todo">
+        <form class="todo-form" id="todo-form">
+          <input type="text" id="todo-input" placeholder="Ex.: Estudar volumes no Docker" maxlength="120" required aria-label="Nova tarefa">
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+        </form>
+
+        <div class="todo-toolbar">
+          <div class="filters" role="tablist">
+            <button class="filter active" data-filter="all">Todas</button>
+            <button class="filter" data-filter="active">Pendentes</button>
+            <button class="filter" data-filter="done">Concluídas</button>
+          </div>
+          <span class="counter" id="todo-counter">0 pendentes</span>
+        </div>
+
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+
+        <ul class="todo-list" id="todo-list"></ul>
+        <p class="empty" id="todo-empty">Nenhuma tarefa por aqui. 🎉</p>
+
+        <button class="btn btn-ghost btn-small" id="clear-done">Limpar concluídas</button>
+      </div>
+    </section>
+
+    <section class="section" id="comandos">
+      <h2>Comandos úteis</h2>
+      <div class="commands">
+        <div class="command"><code>docker compose up -d</code><button class="copy" data-copy="docker compose up -d">Copiar</button><span>Sobe o container em segundo plano</span></div>
+        <div class="command"><code>docker compose ps</code><button class="copy" data-copy="docker compose ps">Copiar</button><span>Lista os containers do projeto</span></div>
+        <div class="command"><code>docker compose logs -f</code><button class="copy" data-copy="docker compose logs -f">Copiar</button><span>Acompanha os logs do Apache</span></div>
+        <div class="command"><code>docker compose down</code><button class="copy" data-copy="docker compose down">Copiar</button><span>Para e remove o container</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Feito com HTML, CSS e JavaScript · Servido por Apache httpd em Docker · Bootcamp DIO</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
